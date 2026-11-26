@@ -1,6 +1,7 @@
 import { ArrowUpLeft, Download } from 'lucide-react';
 import { contactConfig } from '@/contact';
 import logo from '@/assets/diyar-logo.webp';
+import visionLogo from '@/assets/vision-2030.png';
 
 type FooterLink = { label: string; href: string };
 
@@ -14,6 +15,9 @@ export default function SiteFooter({ links }: { links: FooterLink[] }) {
             <span><strong>ديار الخبرة للمقاولات العامة</strong><small dir="ltr">DIYAR ALKHEBRA GENERAL CONTRACTING</small></span>
           </a>
           <p>أعمال البنية التحتية وتطوير المواقع في جدة: تهيئة، طرق، شبكات مرافق، إنارة، وتنسيق مواقع.</p>
+          <a className="footer-vision" href="https://www.vision2030.gov.sa/" target="_blank" rel="noopener noreferrer" aria-label="رؤية السعودية 2030 — الموقع الرسمي">
+            <img src={visionLogo} alt="رؤية السعودية 2030" width={140} height={140} loading="lazy" />
+          </a>
         </div>
         <nav className="footer-col" aria-label="روابط سريعة">
           <h2>روابط سريعة</h2>
