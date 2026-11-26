@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { Route, Switch, useRoute, useLocation, Router as WouterRouter } from 'wouter';
 import logo from './assets/diyar-logo.webp';
+import visionLogo from './assets/vision-2030.png';
 import { projects, totalAreaM2 } from './projects';
 import CountUp from '@/components/site/CountUp';
 import CompanyStrategy from '@/components/site/CompanyStrategy';
@@ -132,7 +133,12 @@ function Home() {
     <div className="site-shell" dir="rtl">
       <header className="site-header">
         <div className="container-wide header-inner">
-          <BrandMark />
+          <div className="header-brands">
+            <BrandMark />
+            <a className="header-vision" href="https://www.vision2030.gov.sa/" target="_blank" rel="noopener noreferrer" aria-label="رؤية السعودية 2030 — الموقع الرسمي">
+              <img src={visionLogo} alt="رؤية السعودية 2030" width={76} height={64} />
+            </a>
+          </div>
           <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="التنقل الرئيسي">
             {navigation.map((item) => <a key={item.href} className="nav-link" href={item.href} onClick={closeMenu}>{item.label}</a>)}
           </nav>

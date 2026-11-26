@@ -76,6 +76,15 @@ a.contact-detail:focus-visible { outline: 2px solid #faf1d7; outline-offset: 3px
 .footer-vision { display: inline-flex; margin-top: 12px; border-radius: 4px; }
 .footer-vision img { display: block; width: 140px; height: 140px; object-fit: contain; filter: brightness(0) invert(1); }
 .footer-vision:focus-visible { outline: 2px solid #d7bb74; outline-offset: 4px; }
+.header-brands { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
+.header-vision { display: inline-flex; align-items: center; padding-inline-start: 18px; border-inline-start: 1px solid #d0cbbb; }
+.header-vision img { display: block; width: 76px; height: 64px; object-fit: contain; filter: brightness(0); opacity: .75; }
+.header-vision:focus-visible { outline: 2px solid #a78b48; outline-offset: 3px; }
+@media (max-width: 980px) {
+  .header-brands { gap: 10px; }
+  .header-vision { padding-inline-start: 10px; }
+  .header-vision img { width: 60px; height: 54px; }
+}
 .footer-col { display: flex; flex-direction: column; gap: 4px; }
 .footer-col h2 { margin: 0 0 10px; color: #d7bb74; font-size: 14px; font-weight: 700; }
 .footer-col > a { display: inline-flex; min-height: 36px; align-items: center; color: #e9e4d7; font-size: 15px; text-decoration: none; }
