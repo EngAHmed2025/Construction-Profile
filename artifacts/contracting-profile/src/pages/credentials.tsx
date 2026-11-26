@@ -44,7 +44,7 @@ export default function CredentialsPage({ onReturn }: { onReturn: (hash?: string
           <div>
             <span className="eyebrow">ملف الشركة</span>
             <h1>اعتمادات وشهادات</h1>
-            <p>اطّلع على وثائق التأهيل والاعتماد وخطابات الجهات المعنية ضمن ملف ديار الخبرة للمقاولات العامة.</p>
+            <p>اطّلع على وثائق الاعتماد وخطابات الجهات المعنية ضمن ملف ديار الخبرة للمقاولات العامة.</p>
           </div>
           <ShieldCheck aria-hidden="true" className="credentials-intro-icon" strokeWidth={1} />
         </div>
@@ -80,7 +80,7 @@ export default function CredentialsPage({ onReturn }: { onReturn: (hash?: string
               <p>تعذّر عرض الوثيقة.</p>
               <button type="button" className="credentials-zoom" onClick={() => { setRetry(retry + 1); setFailed(false); }}>إعادة المحاولة</button>
             </div> : <div key={`${doc.page}-${zoomed}-${retry}`} className={`credentials-image${zoomed ? ' is-zoomed' : ''}`} tabIndex={zoomed ? 0 : undefined} role="region" aria-label="صورة الوثيقة">
-              <img src={`${base}credentials/page-${doc.page}.webp${retry ? `?retry=${retry}` : ''}`} onError={() => { setFailed(true); setZoomed(false); }} alt={doc.name} width={1385} height={2000} />
+              <img src={`${base}credentials/${doc.image}.webp${retry ? `?retry=${retry}` : ''}`} onError={() => { setFailed(true); setZoomed(false); }} alt={doc.name} width={doc.page === 64 ? 1240 : 1385} height={doc.page === 64 ? 990 : 2000} />
             </div>}
           </section>
       </div>

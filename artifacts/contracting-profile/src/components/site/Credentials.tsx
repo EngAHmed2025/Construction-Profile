@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowUpLeft, Award, ClipboardCheck, Droplets, FileSignature, Landmark, X } from 'lucide-react';
+import { ArrowUpLeft, ClipboardCheck, Droplets, FileSignature, Landmark, X } from 'lucide-react';
 import { Link } from 'wouter';
 import { credentialDocuments } from '@/credentialDocuments';
 
@@ -8,9 +8,8 @@ import { credentialDocuments } from '@/credentialDocuments';
 // The home section summarizes the documents; the dedicated page shows the scans.
 const credentials = [
   { icon: Droplets, title: 'اعتمادات شركة المياه الوطنية', text: 'اعتماد ديار الخبرة لدى شركة المياه الوطنية لمشروع مخطط شمس العروس.' },
-  { icon: Landmark, title: 'اعتمادات أمانة محافظة جدة', text: 'خطاب عدم ممانعة لاعتماد ديار الخبرة مقاولاً لمخطط الهملان، وخطاب اعتمادها مقاولاً لمخطط اليحيى.' },
+  { icon: Landmark, title: 'اعتمادات أمانة محافظة جدة', text: 'خطاب أمانة محافظة جدة، وخطاب اعتماد ديار الخبرة مقاولاً لمخطط اليحيى.' },
   { icon: ClipboardCheck, title: 'محاضر لجان الاستلام', text: 'محضر لجنة استلام أعمال المياه والصرف لمخطط الموسى فيو، وقرار استلام أعمال المياه والصرف لمخطط اليحيى.' },
-  { icon: Award, title: 'شهادة تأهيل مطوّر عقاري', text: 'شهادة تأهيل مطوّر عقاري صادرة لديار الخبرة، ضمن وثائق ملف الشركة.' },
   { icon: FileSignature, title: 'اتفاقية هيئة الاتصالات والفضاء والتقنية', text: 'اتفاقية مع هيئة الاتصالات والفضاء والتقنية (CST).' },
 ];
 
@@ -34,7 +33,7 @@ export default function Credentials() {
         <div className="credentials-preview-grid" aria-label="معاينة وثائق الاعتماد">
           {credentialDocuments.map((doc) => (
             <button key={doc.page} type="button" aria-label={`عرض ${doc.name}`} onClick={(event) => { returnFocus.current = event.currentTarget; setSelected(doc); }}>
-              <img src={`${base}page-${doc.page}-sm.webp`} alt="" loading="lazy" decoding="async" />
+              <img src={`${base}${doc.image}-sm.webp`} alt="" loading="lazy" decoding="async" />
               <span>{doc.name}</span>
             </button>
           ))}
@@ -49,7 +48,7 @@ export default function Credentials() {
                   <Dialog.Close aria-label="إغلاق الوثيقة"><X size={20} /></Dialog.Close>
                 </header>
                 <div className="credential-lightbox-image" role="region" aria-label="صورة الوثيقة الكاملة" tabIndex={0}>
-                  <img src={`${base}page-${selected.page}.webp`} alt={selected.name} />
+                  <img src={`${base}${selected.image}.webp`} alt={selected.name} />
                 </div>
               </>
             )}
