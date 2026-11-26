@@ -19,3 +19,9 @@ The user said the company did not have existing vision, mission, or planning cop
 Calls-to-action should motivate project owners and developers to discuss their project scope, without promising free services, a site visit, or a response time.
 
 **Why:** The user explicitly prohibited these promises when revising the site's contact copy.
+
+Document visibility exclusions apply to the homepage summary as well as the document reader and image previews. Do not restore the real-estate developer qualification certificate or no-objection letter from the original profile.
+
+**Why:** The user repeated the removal request because the outside summary still appeared unchanged.
+
+**How to apply:** When updating company documents from the source profile, check both the homepage summary and document images rather than only the dedicated reader.

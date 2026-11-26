@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowUpLeft, ClipboardCheck, Droplets, FileSignature, Landmark, X } from 'lucide-react';
+import { ArrowUpLeft, ClipboardCheck, Droplets, FileSignature, X } from 'lucide-react';
 import { Link } from 'wouter';
 import { credentialDocuments } from '@/credentialDocuments';
 
@@ -8,7 +8,6 @@ import { credentialDocuments } from '@/credentialDocuments';
 // The home section summarizes the documents; the dedicated page shows the scans.
 const credentials = [
   { icon: Droplets, title: 'اعتمادات شركة المياه الوطنية', text: 'اعتماد ديار الخبرة لدى شركة المياه الوطنية لمشروع مخطط شمس العروس.' },
-  { icon: Landmark, title: 'اعتمادات أمانة محافظة جدة', text: 'خطاب أمانة محافظة جدة، وخطاب اعتماد ديار الخبرة مقاولاً لمخطط اليحيى.' },
   { icon: ClipboardCheck, title: 'محاضر لجان الاستلام', text: 'محضر لجنة استلام أعمال المياه والصرف لمخطط الموسى فيو، وقرار استلام أعمال المياه والصرف لمخطط اليحيى.' },
   { icon: FileSignature, title: 'اتفاقية هيئة الاتصالات والفضاء والتقنية', text: 'اتفاقية مع هيئة الاتصالات والفضاء والتقنية (CST).' },
 ];
