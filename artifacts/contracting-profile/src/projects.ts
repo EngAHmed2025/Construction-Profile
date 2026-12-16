@@ -94,6 +94,7 @@ export const projects: CompanyProject[] = [
   },
   {
     id: 'hamlan-674', number: 5, title: 'مخطط الهملان 674 ج/س', district: 'حي الفيحاء، جدة', category: 'بنية تحتية متكاملة',
+    coordinates: { lat: 21.5094986, lng: 39.2144235 },
     status: 'منفّذ', areaM2: 107477.86, shortScope: FULL_SHORT, scope: FULL_SCOPE,
     photos: photos('hamlan', [
       'صور الموقع بعد التطوير وتنفيذ البنية التحتية', 'صور الموقع بعد التطوير وتنفيذ البنية التحتية',
@@ -121,6 +122,7 @@ export const projects: CompanyProject[] = [
   },
   {
     id: 'almousa-view', number: 8, title: 'مخطط الموسى فيو', district: 'حي الرياض، جدة', category: 'بنية تحتية متكاملة',
+    coordinates: { lat: 21.8344671, lng: 39.1652623 },
     status: 'منفّذ', subcontract: true, mainContractor: DAHLAWI, areaM2: 91059.07, shortScope: FULL_SHORT, scope: FULL_SCOPE,
     photos: photos('mousa', ['المشروع بعد التنفيذ', 'صور الموقع بعد التطوير وتنفيذ البنية التحتية', 'صور الموقع بعد التطوير وتنفيذ البنية التحتية', 'صور الموقع بعد التطوير وتنفيذ البنية التحتية', 'صور الموقع بعد التطوير وتنفيذ البنية التحتية', 'صور الموقع بعد التطوير وتنفيذ البنية التحتية']),
     sourcePages: '39–42',
@@ -138,6 +140,7 @@ export const projects: CompanyProject[] = [
   },
   {
     id: 'alwedad-almarwah', number: 10, title: 'مخطط الوداد', district: 'حي المروة، جدة', category: 'بنية تحتية متكاملة',
+    coordinates: { lat: 21.6080944, lng: 39.1925377 },
     status: 'منفّذ', subcontract: true, mainContractor: DAHLAWI, areaM2: 229195.14, shortScope: FULL_SHORT, scope: FULL_SCOPE,
     photos: photos('wedad', [AFTER_AERIAL]), sourcePages: '49–50',
   },
@@ -149,6 +152,7 @@ export const projects: CompanyProject[] = [
   },
   {
     id: 'red-sea-village-alma', number: 12, title: 'قرية البحر الأحمر (ألما)', district: 'حي الزمرد (ساحل البحر الأحمر)، جدة', category: 'شبكات مياه وصرف',
+    coordinates: { lat: 21.8389278, lng: 39.0255165 },
     subcontract: true, mainContractor: DAHLAWI, networkLengthM: 25000,
     shortScope: 'شبكات المياه والصرف الصحي والحريق وتصريف الأمطار.',
     scope: ['أعمال شبكات المياه وشبكات الصرف الصحي وشبكات الحريق.', 'أعمال شبكات تصريف مياه الأمطار.'],

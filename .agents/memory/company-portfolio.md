@@ -25,3 +25,9 @@ Document visibility exclusions apply to the homepage summary as well as the docu
 **Why:** The user repeated the removal request because the outside summary still appeared unchanged.
 
 **How to apply:** When updating company documents from the source profile, check both the homepage summary and document images rather than only the dedicated reader.
+
+For user-supplied Google Maps links, add a pin only when the shared page or URL exposes explicit coordinates. A place name or neighborhood is not enough to infer a point; report links that do not expose coordinates. Keep each confirmed point's original Google Maps URL for its outbound action.
+
+**Why:** The user explicitly prohibited estimated coordinates and asked to be told which project links do not yield a precise location.
+
+**How to apply:** Resolve each supplied Maps link and distinguish decimal coordinates from search terms, business listings, and neighborhood-only results before adding markers.

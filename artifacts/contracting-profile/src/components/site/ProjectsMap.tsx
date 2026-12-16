@@ -2,15 +2,33 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowUpLeft, MapPin, Maximize, Minimize, Minus, Navigation2, Plus } from 'lucide-react';
 import { findNearbyPanorama, hasMapsKey, loadGoogleMaps, mapsAuthFailure, type Coordinates, type Map3D } from '@/lib/googleMaps';
 import { googleProjectUrl, projects, projectMeasure, type CompanyProject } from '@/projects';
+import { suppliedMapLocations, type ProjectMapLocation } from '@/projectMapLocations';
 import StatusBadge from './StatusBadge';
 import './projects-map.css';
 
 const center = { lat: 21.665, lng: 39.197 };
 const compactViewport = '(max-width: 767px), (pointer: coarse)';
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const verified = projects.filter((p): p is CompanyProject & { coordinates: Coordinates } => p.coordinates !== undefined);
+type MapSite = ProjectMapLocation & { project?: CompanyProject };
+const linkedProjectIds = new Set(suppliedMapLocations.flatMap(({ projectId }) => projectId ? [projectId] : []));
+const linkedLocations: MapSite[] = suppliedMapLocations.map((location) => ({
+  ...location,
+  project: location.projectId ? projects.find((project) => project.id === location.projectId) : undefined,
+}));
+const previouslyVerified: MapSite[] = projects
+  .filter((project): project is CompanyProject & { coordinates: Coordinates } => project.coordinates !== undefined && !linkedProjectIds.has(project.id))
+  .map((project) => ({
+    id: project.id,
+    number: project.number,
+    title: project.title,
+    compactTitle: ({ 'obhur-complex': 'أبحر', 'alfal-alsawari': 'الفال', 'shams-al-arous': 'شمس العروس' } as Record<string, string>)[project.id],
+    coordinates: project.coordinates,
+    mapsUrl: googleProjectUrl(project),
+    projectId: project.id,
+    project,
+  }));
+const mapSites = [...linkedLocations, ...previouslyVerified];
 const districtOnly = projects.filter((p) => !p.coordinates);
-const compactNames: Record<string, string> = { 'obhur-complex': 'أبحر', 'alfal-alsawari': 'الفال', 'shams-al-arous': 'شمس العروس' };
 
 function markerArtwork(number: number) {
   const template = document.createElement('template');
@@ -30,7 +48,7 @@ export default function ProjectsMap({ onOpenProject, fallback }: { onOpenProject
   const [phase, setPhase] = useState<'idle' | 'loading' | 'ready' | 'failed'>(() =>
     window.matchMedia(compactViewport).matches ? 'idle' : hasMapsKey ? 'loading' : 'failed');
   const [started, setStarted] = useState(phase === 'loading');
-  const [selected, setSelected] = useState<CompanyProject | null>(null);
+  const [selected, setSelected] = useState<MapSite | null>(null);
   const [flying, setFlying] = useState<string | null>(null);
   const [panoramas, setPanoramas] = useState<Record<string, string>>({});
   const map = useRef<Map3D | null>(null);
@@ -67,7 +85,7 @@ export default function ProjectsMap({ onOpenProject, fallback }: { onOpenProject
     if (map.current === element) element.range = Math.min(250000, Math.max(200, element.range * multiplier));
   }
 
-  async function visit(project: typeof verified[number]) {
+  async function visit(project: MapSite) {
     const element = map.current;
     if (!element) return;
     const id = ++flightId.current;
@@ -157,7 +175,7 @@ export default function ProjectsMap({ onOpenProject, fallback }: { onOpenProject
         void maps.importLibrary('streetView').then(({ StreetViewService }) => {
           if (signal.aborted) return;
           const service = new StreetViewService();
-          for (const project of verified) {
+          for (const project of mapSites) {
             void findNearbyPanorama(service, project.coordinates).then((url) => {
               if (url && !signal.aborted) setPanoramas((previous) => ({ ...previous, [project.id]: url }));
             }).catch(() => { /* No panorama button unless coverage is confirmed. */ });
@@ -165,9 +183,9 @@ export default function ProjectsMap({ onOpenProject, fallback }: { onOpenProject
         }).catch(() => { /* Street View access is independent of map access. */ });
       }, { signal });
       map.current = element;
-      for (const project of verified) {
+      for (const project of mapSites) {
         const compact = window.matchMedia('(max-width: 555px)').matches;
-        const label = compact || project.id === 'shams-al-arous' ? compactNames[project.id] ?? project.title : project.title;
+        const label = compact ? project.compactTitle ?? project.title : project.title;
         const marker = new lib.Marker3DInteractiveElement({ position: project.coordinates, label });
         marker.append(markerArtwork(project.number));
         marker.setAttribute('aria-label', project.title);
@@ -187,7 +205,8 @@ export default function ProjectsMap({ onOpenProject, fallback }: { onOpenProject
     </div>
   );
 
-  const measure = selected && projectMeasure(selected);
+  const selectedProject = selected?.project;
+  const measure = selectedProject && projectMeasure(selectedProject);
   return (
     <div className="projects-map-layout">
         <div ref={frameRef} className={`projects-map-frame${fullscreen === 'expanded' ? ' is-expanded' : ''}`}>
@@ -215,26 +234,41 @@ export default function ProjectsMap({ onOpenProject, fallback }: { onOpenProject
         </div>
       <aside className="map-districts" ref={listRef} aria-labelledby="map-project-list-title">
         <h4 id="map-project-list-title">المشروعات في جدة</h4>
-        {phase === 'ready' && <ul className="map-verified">
-          {verified.map((p) => <li key={p.id}>
-            <button className="map-list-row" type="button" aria-pressed={selected?.id === p.id || flying === p.title} onClick={() => { void visit(p); }}>
-              <span className="map-marker-number">{p.number}</span><strong>{p.title}</strong><span className="map-tag">على الخريطة</span>
-            </button>
-          </li>)}
-        </ul>}
+        {phase === 'ready' && <>
+          <ul className="map-verified">
+            {linkedLocations.map((location) => <li key={location.id}>
+              <button className="map-list-row" type="button" aria-pressed={selected?.id === location.id || flying === location.title} onClick={() => { void visit(location); }}>
+                <span className="map-marker-number">{location.number}</span><strong>{location.title}</strong><span className="map-tag">على الخريطة</span>
+              </button>
+            </li>)}
+          </ul>
+          {previouslyVerified.length > 0 && <>
+            <h5 id="other-map-projects-title">مواقع أخرى محددة سابقًا</h5>
+            <ul aria-labelledby="other-map-projects-title">
+              {previouslyVerified.map((location) => <li key={location.id}>
+                <button className="map-list-row" type="button" aria-pressed={selected?.id === location.id || flying === location.title} onClick={() => { void visit(location); }}>
+                  <span className="map-marker-number">{location.number}</span><strong>{location.title}</strong><span className="map-tag">على الخريطة</span>
+                </button>
+              </li>)}
+            </ul>
+          </>}
+        </>}
         {flying && <p role="status" className="map-caption">جارٍ الانتقال إلى {flying}…</p>}
         {selected && <article className="map-selected-project" aria-live="polite">
           <h3>{selected.title}</h3>
-          <div className="map-project-facts">
+          {selectedProject && <div className="map-project-facts">
             {measure && <span>{measure.label}: <bdi>{measure.value}</bdi> {measure.unit}</span>}
-            {selected.status ? <StatusBadge status={selected.status} /> : <span>الحالة غير مذكورة</span>}
-          </div>
+            {selectedProject.status ? <StatusBadge status={selectedProject.status} /> : <span>الحالة غير مذكورة</span>}
+          </div>}
           <div className="map-project-actions">
-            <a className="site-action site-action-green" href={`/projects/${selected.id}`} onClick={(event) => {
+            {selectedProject && <a className="site-action site-action-green" href={`/projects/${selectedProject.id}`} onClick={(event) => {
               if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               event.preventDefault();
-              onOpenProject(selected.id);
-            }}>تفاصيل المشروع <ArrowUpLeft size={15} aria-hidden="true" /></a>
+              onOpenProject(selectedProject.id);
+            }}>تفاصيل المشروع <ArrowUpLeft size={15} aria-hidden="true" /></a>}
+            <a className="site-action map-location-button" href={selected.mapsUrl} target="_blank" rel="noopener noreferrer">
+              فتح في Google Maps <ArrowUpLeft size={15} aria-hidden="true" />
+            </a>
             {panoramas[selected.id] && <div className="map-panorama">
               <a className="site-action map-location-button" href={panoramas[selected.id]} target="_blank" rel="noopener noreferrer" aria-describedby="street-view-source">عرض 360°</a>
               <small id="street-view-source">تصوير محيط الموقع من جوجل</small>
